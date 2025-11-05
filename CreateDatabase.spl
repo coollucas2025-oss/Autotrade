@@ -1,0 +1,104 @@
+-- Create Database
+IF NOT EXISTS(SELECT * FROM sys.databases WHERE name = 'TruChartsStrategies')
+BEGIN
+    CREATE DATABASE TruChartsStrategies;
+    PRINT '✅ Database TruChartsStrategies created successfully.';
+END
+ELSE
+    PRINT 'ℹ️ Database TruChartsStrategies already exists.';
+GO
+
+USE TruChartsStrategies;
+GO
+
+-- Create User_Strategy_Config Table
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='User_Strategy_Config' AND xtype='U')
+BEGIN
+    CREATE TABLE User_Strategy_Config (
+        ConfigId INT IDENTITY(1,1) PRIMARY KEY,
+        UserId INT NOT NULL,
+        StrategyName NVARCHAR(100) NOT NULL,
+        Symbol NVARCHAR(20) NOT NULL,
+        Side NVARCHAR(10) NOT NULL,
+        OrderType NVARCHAR(20) NOT NULL,
+        Quantity INT NULL,
+        PositionSizePct DECIMAL(5,2) NULL,
+        EntryCondition NVARCHAR(200) NULL,
+        ExitCondition NVARCHAR(200) NULL,
+        MaxCapital DECIMAL(18,2) NULL,
+        TradeSetupName NVARCHAR(150) NOT NULL,
+        StrategyType NVARCHAR(50) DEFAULT 'Swing',
+        Timeframe NVARCHAR(20) DEFAULT 'Daily',
+        RiskRewardRatio DECIMAL(5,2) NULL,
+        ValidFrom DATE NULL,
+        ValidTo DATE NULL,
+        StatusFlag BIT DEFAULT 0,
+        CreatedAt DATETIME DEFAULT GETDATE(),
+        UpdatedAt DATETIME NULL,
+        Tags NVARCHAR(500) NULL
+    );
+    PRINT '✅ User_Strategy_Config table created.';
+END
+ELSE
+    PRINT 'ℹ️ User_Strategy_Config table already exists.';
+GO
+
+-- Create Strategy_Executions Table
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='Strategy_Executions' AND xtype='U')
+BEGIN
+    CREATE TABLE Strategy_Executions (
+        ExecutionId INT IDENTITY(1,1) PRIMARY KEY,
+        ConfigId INT NOT NULL,
+        Symbol NVARCHAR(20) NOT NULL,
+        Side NVARCHAR(10) NOT NULL,
+        Quantity INT NOT NULL,
+        Price DECIMAL(18,4) NOT NULL,
+        OrderType NVARCHAR(20) NOT NULL,
+        ExecutionTime DATETIME DEFAULT GETDATE(),
+        Status NVARCHAR(20) DEFAULT 'Filled',
+        PnL DECIMAL(18,2) NULL,
+        Notes NVARCHAR(500) NULL
+    );
+    PRINT '✅ Strategy_Executions table created.';
+END
+ELSE
+    PRINT 'ℹ️ Strategy_Executions table already exists.';
+GO
+
+-- Create Price_Alerts Table
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='Price_Alerts' AND xtype='U')
+BEGIN
+    CREATE TABLE Price_Alerts (
+        AlertId INT IDENTITY(1,1) PRIMARY KEY,
+        ConfigId INT NOT NULL,
+        Symbol NVARCHAR(20) NOT NULL,
+        ConditionType NVARCHAR(20) NOT NULL,
+        PriceLevel DECIMAL(18,4) NOT NULL,
+        IsTriggered BIT DEFAULT 0,
+        CreatedAt DATETIME DEFAULT GETDATE(),
+        TriggeredAt DATETIME NULL
+    );
+    PRINT '✅ Price_Alerts table created.';
+END
+ELSE
+    PRINT 'ℹ️ Price_Alerts table already exists.';
+GO
+
+-- Insert Sample Data
+IF NOT EXISTS (SELECT 1 FROM User_Strategy_Config)
+BEGIN
+    INSERT INTO User_Strategy_Config (
+        UserId, StrategyName, Symbol, Side, OrderType, 
+        Quantity, EntryCondition, ExitCondition, MaxCapital,
+        TradeSetupName, StrategyType, Timeframe, StatusFlag
+    ) VALUES 
+    (1, 'TC FAST AAPL', 'AAPL', 'Buy', 'Limit', 100, 'Limit:150', 'Target:5%,Stop:2%', 5000.00, 'Momentum Breakout', 'Swing', 'Daily', 1),
+    (1, 'TC POSITIONAL MSFT', 'MSFT', 'Buy & Sell', 'Limit', NULL, 'Limit:300', 'Target:10%,Stop:5%', 10000.00, 'Positional Trading', 'Positional', 'Daily', 1);
+    
+    PRINT '✅ Sample data inserted.';
+END
+ELSE
+    PRINT 'ℹ️ Sample data already exists.';
+GO
+
+PRINT '🎉 Database setup completed successfully!';

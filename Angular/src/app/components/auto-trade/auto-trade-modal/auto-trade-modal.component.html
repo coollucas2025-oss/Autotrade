@@ -1,0 +1,80 @@
+<div class="modal-backdrop" *ngIf="visible">
+    <div class="modal">
+      <h2>{{ editData ? 'Edit Strategy' : 'Add New Strategy' }}</h2>
+      <form [formGroup]="strategyForm">
+        <div class="form-group">
+          <label>Strategy</label>
+          <select formControlName="strategyName">
+            <option *ngFor="let s of strategies" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label>Symbols</label>
+          <div *ngFor="let sym of symbols">
+            <input type="checkbox" [value]="sym" (change)="onSymbolChange(sym, $event)" 
+              [checked]="selectedSymbols.value.includes(sym)"> {{ sym }}
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label>Side</label>
+          <select formControlName="side">
+            <option>Buy</option>
+            <option>Buy & Sell</option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label>Order Type</label>
+          <select formControlName="orderType">
+            <option>Market</option>
+            <option>Limit</option>
+            <option>Stop</option>
+            <option>Stop-Limit</option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" formControlName="quantity" />
+        </div>
+  
+        <div class="form-group">
+          <label>Entry Condition</label>
+          <input type="text" formControlName="entryCondition" />
+        </div>
+  
+        <div class="form-group">
+          <label>Exit Condition</label>
+          <input type="text" formControlName="exitCondition" />
+        </div>
+  
+        <div class="form-group">
+          <label>Max Capital</label>
+          <input type="number" formControlName="maxCapital" />
+        </div>
+  
+        <div class="form-group">
+          <label>Validity From</label>
+          <input type="date" formControlName="validFrom" />
+        </div>
+  
+        <div class="form-group">
+          <label>Validity To</label>
+          <input type="date" formControlName="validTo" />
+        </div>
+  
+        <div class="form-group">
+          <label>Trade Setup Name</label>
+          <input type="text" formControlName="tradeSetupName" />
+        </div>
+  
+        <div class="form-actions">
+          <button type="button" (click)="save()">Save</button>
+          <button type="button" (click)="close()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

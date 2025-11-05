@@ -1,0 +1,57 @@
+<div class="auto-trade-wrapper">
+  <h3>Auto-Trade Dashboard</h3>
+
+  <!-- Message / Status -->
+  <div *ngIf="message" class="alert" [ngClass]="{'alert-success': !message.includes('❌'), 'alert-danger': message.includes('❌')}">
+    {{ message }}
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons mb-3">
+    <button class="btn btn-secondary" [disabled]="loading" (click)="runAutoTrade(true)">
+      {{ loading ? 'Running...' : 'Run Auto Trade' }}
+    </button>
+    <button class="btn btn-primary" [disabled]="isLoading" (click)="runAutoTrade(false)">
+      Execute Auto-Trade
+    </button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i> Processing...
+  </div>
+
+  <!-- Table: Active Strategies -->
+  <div class="strategy-table mt-4">
+    <h5>Saved Strategies</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Trade Setup Name</th>
+          <th>Symbol</th>
+          <th>Strategy</th>
+          <th>Side</th>
+          <th>Order Type</th>
+          <th>Quantity</th>
+          <th>Position Size (%)</th>
+          <th>Entry / Exit Criteria</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Placeholder: You will bind real data here -->
+        <tr>
+          <td>Example Setup for AAPL</td>
+          <td>AAPL</td>
+          <td>TC FAST</td>
+          <td>Buy</td>
+          <td>Market</td>
+          <td>10</td>
+          <td>5</td>
+          <td>NextOpen / Target:5%</td>
+          <td>Ready</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

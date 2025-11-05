@@ -1,0 +1,292 @@
+
+.mySidenav{
+    width: 300px;
+}
+.ab{
+    width: 0px;
+}
+
+.sidenav {
+    height: 100%; /* 100% Full-height */
+    position: fixed; /* Stay in place */
+    z-index: 2000; /* Stay on top */
+    top: 0;
+    background-color: rgb(255, 255, 255); /* Black*/
+    overflow-x: hidden; /* Disable horizontal scroll */
+    /* padding-top: 60px; Place content 60px from the top */
+    transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
+}
+
+/* The navigation menu links */
+.sidenav a {
+    padding: 8px 8px 8px 32px;
+    /* text-decoration: none;
+    font-size: 25px; */
+    color: #181010;
+    display: block;
+    transition: 0.3s
+}
+.sidenav p{
+    padding: 0px 0px 0px 32px;
+    /* text-decoration: none;
+    font-size: 25px; */
+    color: #181010;
+    display: block;
+    transition: 0.3s
+}
+
+/* When you mouse over the navigation links, change their color */
+.sidenav a:hover, .offcanvas a:focus{
+    color: #f1f1f1;
+}
+
+/* Position and style the close button (top right corner) */
+.sidenav .closebtn {
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    cursor:pointer;
+}
+
+/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+#main {
+    transition: margin-left .5s;
+    padding: 20px;
+}
+.sidenav {
+    right: 0;
+}
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+@media screen and (max-height: 380px),screen and (max-width: 800px),screen and (min-width: 320px) {
+    
+}
+.sidenav {
+    right: 0;
+}
+
+.inner-menu-wrap{
+        display: flex;
+    } 
+@media screen and (max-width:991px){
+    .menu-responsive{
+        flex-direction: column;
+        align-items: center;
+    }  
+    
+     .menu-responsive .analyze-textbox.mobile > input{
+        width: 300px;
+    }
+    .inner-menu-wrap{
+        margin-top: 10px;
+    }
+}
+
+.header--btn--area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .auto-trade-controls {
+    white-space: nowrap;
+  }
+  
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Login Popup Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .modal-content {
+    background: white;
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 400px;
+  }
+  
+  .modal-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6c757d;
+  }
+  
+  .close-btn:hover {
+    color: #495057;
+  }
+  
+  .modal-body {
+    padding: 1.5rem;
+  }
+  
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  
+  /* Button Styles */
+  .button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  
+  .btn--primary {
+    background: #007bff;
+    color: white;
+  }
+  
+  .btn--primary:hover {
+    background: #0056b3;
+  }
+  
+  .btn--secondary {
+    background: #6c757d;
+    color: white;
+  }
+  
+  .btn--secondary:hover {
+    background: #545b62;
+  }
+  
+  .btn--trade {
+    background: #28a745;
+    color: white;
+  }
+  
+  .btn--trade:hover {
+    background: #218838;
+  }
+  
+  .btn--two {
+    background: #6c757d;
+    color: white;
+  }
+  
+  .btn--two:hover {
+    background: #545b62;
+  }
+  
+  .ml-15 {
+    margin-left: 15px;
+  }
+  /* ================= AUTO TRADE CONTROLS ================= */
+.auto-trade-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 10px 0;
+}
+
+.auto-trade-controls .btn {
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.auto-trade-controls .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.auto-trade-controls .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Specific button styles */
+.btn-auto-trade {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border: none;
+  color: white;
+}
+
+.btn-auto-trade:hover:not(:disabled) {
+  background: linear-gradient(135deg, #218838 0%, #1e9e8a 100%);
+}
+
+.btn-config {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-config:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-dry-run {
+  font-weight: 600;
+}
+
+.btn-trigger {
+  background-color: #17a2b8;
+  border: none;
+  color: white;
+}
+
+.btn-trigger:hover:not(:disabled) {
+  background-color: #138496;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .auto-trade-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  
+  .auto-trade-controls .btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  
+  .btn-config span,
+  .btn-trigger span {
+    display: none;
+  }
+}

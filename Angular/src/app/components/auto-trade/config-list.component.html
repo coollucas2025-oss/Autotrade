@@ -1,0 +1,24 @@
+<div class="config-list">
+    <h3>Your Auto-Trade Setups</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Setup</th><th>Symbol</th><th>Side</th><th>Order</th><th>Qty</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of list">
+          <td>{{c.tradeSetupName || c.TradeSetupName}}</td>
+          <td>{{c.symbol || c.Symbol}}</td>
+          <td>{{c.side || c.Side}}</td>
+          <td>{{c.orderType || c.OrderType}}</td>
+          <td>{{c.quantity || c.Quantity}}</td>
+          <td>{{(c.statusFlag || c.StatusFlag) ? 'Active' : 'Inactive'}}</td>
+          <td>
+            <button (click)="toggleStatus(c)">{{(c.statusFlag || c.StatusFlag) ? 'Disable' : 'Enable'}}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
